@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi Valentine?</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff6b81, #ffc0cb);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  width: 360px;
+  animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+button {
+  padding: 12px 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  font-size: 18px;
+}
+
+#no {
+  background: #ddd;
+}
+
+/* corazones flotantes */
+
+.corazon {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>¿Quieres ser mi Valentine? 💖</h1>
+
+  <img id="meme" src="perrito1.jpg">
+
+  <div>
+    <button id="yes" onclick="acepta()">Sí 💘</button>
+    <button id="no" onclick="rechaza()">No 😼</button>
+  </div>
+
+  <div id="mensaje"></div>
+</div>
+
+<script>
+const imagenes = [
+  "perrito1.jpg",
+  "perrito2.jpg",
+  "gatito1.jpg",
+  "gatito2.jpg"
+];
+
+let imgIndex = 0;
+let yesSize = 18;
+
+function cambiarImagen() {
+  imgIndex = (imgIndex + 1) % imagenes.length;
+  document.getElementById("meme").src = imagenes[imgIndex];
+}
+
+function acepta() {
+  document.getElementById("mensaje").innerHTML =
+    "Sabía que dirías que sí. Operación Valentine completada 🌹✨";
+  lluviaCorazones();
+}
+
+function rechaza() {
+  // agranda botón sí
+  yesSize += 6;
+  const yesBtn = document.getElementById("yes");
+  yesBtn.style.fontSize = yesSize + "px";
+  yesBtn.style.transform = "scale(1.2)";
+
+  // cambia imagen meme
+  cambiarImagen();
+
+  // mueve botón no
+  const btn = document.getElementById("no");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * (window.innerWidth - 80) + "px";
+  btn.style.top = Math.random() * (window.innerHeight - 40) + "px";
+}
+
+function lluviaCorazones() {
+  for (let i = 0; i < 25; i++) {
+    const c = document.createElement("div");
+    c.className = "corazon";
+    c.innerHTML = "💖";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
